@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ab5679">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>WC Comunicação e Marketing — gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fcf8e9; --grid:rgba(171,86,121,.06); --surface:#ffffff; --ink:#2a2420; --soft:#5e5249; --muted:#9a8b80;
+  --line:#efdde6; --berry:#ab5679; --berry-ink:#fff; --pink:#f7e4ee; --butter:#f4e7a9; --rose:#e7aace; --lilac:#d3b9e4; --card-ink:#2a2420;
+  --late:#b3261e; --late-wash:#fbe0dc; --warn:#8a5a00; --warn-wash:#fbefcc; --ok:#2f6b45; --ok-wash:#e0f0e3;
+  --display:"Poppins",-apple-system,"Segoe UI",sans-serif; --script:"Caveat","Segoe Print",cursive;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#211c19; --grid:rgba(255,255,255,.035); --surface:#2c2522; --ink:#f6efe2; --soft:#d7cabd; --muted:#a39385;
+    --line:#43372f; --berry:#d98bab; --berry-ink:#211c19; --pink:#3a2630; --butter:#4a4126; --rose:#57334a; --lilac:#3f3450; --card-ink:#f6efe2;
+    --late:#f29a8f; --late-wash:#45231f; --warn:#e9c77c; --warn-wash:#3d321d; --ok:#9fd0ab; --ok-wash:#21332a;
+  }
+}
+:root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#211c19; --grid:rgba(255,255,255,.035); --surface:#2c2522; --ink:#f6efe2; --soft:#d7cabd; --muted:#a39385;
+    --line:#43372f; --berry:#d98bab; --berry-ink:#211c19; --pink:#3a2630; --butter:#4a4126; --rose:#57334a; --lilac:#3f3450; --card-ink:#f6efe2;
+    --late:#f29a8f; --late-wash:#45231f; --warn:#e9c77c; --warn-wash:#3d321d; --ok:#9fd0ab; --ok-wash:#21332a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;color:var(--ink);font-family:var(--display);font-weight:400;font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--berry)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+b,strong{font-weight:600}
+:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+
+.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--berry);color:#fff;font-weight:600;font-size:.78rem;
+  white-space:nowrap;overflow:hidden;padding:7px 0;text-align:center;letter-spacing:.01em}
+.strip span{opacity:.75;margin:0 8px}
+.app{max-width:640px;margin:0 auto;padding:0 18px calc(100px + env(safe-area-inset-bottom,0px))}
+header.top{padding:20px 0 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+header.top h1{font-weight:800;font-size:2.5rem;line-height:.9;letter-spacing:-.035em;text-transform:lowercase}
+header.top .sub{font-family:var(--script);font-weight:600;color:var(--berry);font-size:1.4rem;line-height:1.1;margin-top:6px}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--berry);border:1.5px solid var(--rose);background:var(--surface)}
+
+.note{font-size:.82rem;color:var(--warn);background:var(--warn-wash);padding:10px 14px;border-radius:14px;margin:10px 0}
+.note[hidden]{display:none}
+
+.seg{display:flex;gap:6px;margin:14px 0 18px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.seg::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:999px;border:1.5px solid var(--rose);background:var(--surface);font-size:.82rem;font-weight:600;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--berry);color:var(--berry-ink);border-color:var(--berry)}
+.chip .ct{opacity:.6;margin-left:5px;font-weight:500}
+
+/* cartões estilo mídia kit */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.stat{border-radius:18px;padding:16px 16px 14px;color:var(--card-ink);box-shadow:0 2px 0 rgba(42,36,32,.06)}
+.stat .n{font-weight:800;font-size:1.55rem;line-height:1.05;letter-spacing:-.03em}
+.stat .l{font-size:.8rem;margin-top:4px;opacity:.85}
+.stat .l small{display:block;opacity:.8}
+.stat.big{grid-column:1/-1;background:var(--butter);transform:rotate(-.6deg);padding:20px 20px 18px}
+.stat.big .n{font-size:2.6rem}
+.stat.big .n.neg{color:var(--late)}
+.stat.big .f{font-family:var(--script);font-size:1.3rem;font-weight:600;color:var(--berry);margin-top:4px;line-height:1.1}
+.stat.rose{background:var(--rose);transform:rotate(.7deg)}
+.stat.lilac{background:var(--lilac);transform:rotate(-.5deg)}
+.stat.white{background:var(--surface);border:1.5px solid var(--rose);transform:rotate(.4deg)}
+.stat.white .n{color:var(--berry)}
+.stat.pink{background:var(--pink);transform:rotate(-.4deg)}
+@media (prefers-reduced-motion:reduce){.stat{transform:none!important}}
+
+h2.sec{font-weight:800;font-size:1.45rem;letter-spacing:-.03em;text-transform:lowercase;margin:6px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h2.sec .count{text-transform:none;font-family:var(--script);font-size:1.4rem;color:var(--berry);font-weight:600;letter-spacing:0}
+
+.list{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;text-align:left;width:100%;
+  background:var(--surface);border-radius:16px;padding:14px 16px;border:1.5px solid var(--line)}
+.row.late{border-color:var(--late);box-shadow:inset 4px 0 0 var(--late)}
+.row.warn{box-shadow:inset 4px 0 0 var(--warn)}
+.row .t{font-weight:700;font-size:1rem;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t span{color:var(--muted);font-weight:400}
+.row .v{font-weight:700;text-align:right;white-space:nowrap;color:var(--berry)}
+.row .m{color:var(--muted);font-size:.8rem;min-width:0}
+.row .m b.late{color:var(--late)} .row .m b.warn{color:var(--warn)}
+.pill{justify-self:end;font-size:.7rem;padding:3px 10px;border-radius:999px;white-space:nowrap;font-weight:600}
+.pill.late{background:var(--late-wash);color:var(--late)}
+.pill.warn{background:var(--warn-wash);color:var(--warn)}
+.pill.ok{background:var(--ok-wash);color:var(--ok)}
+.pill.info{background:var(--lilac);color:var(--card-ink)}
+.pill.neutral{background:var(--pink);color:var(--berry)}
+
+.empty{color:var(--soft);text-align:center;padding:30px 18px;font-size:.92rem;background:var(--pink);border-radius:18px;margin-bottom:28px}
+.empty strong{display:block;font-family:var(--script);color:var(--berry);font-size:1.6rem;font-weight:600;line-height:1.1;margin-bottom:4px}
+
+.search{width:100%;padding:12px 18px;border-radius:999px;border:1.5px solid var(--rose);background:var(--surface);margin:12px 0 0;font-size:1rem}
+.brand-row .t{font-size:1.08rem}
+
+.bars{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:24px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:9px 0;font-size:.86rem}
+.bar b{color:var(--berry)}
+.bar .track{grid-column:1/-1;height:8px;border-radius:4px;background:var(--pink);overflow:hidden}
+.bar .fill{height:100%;background:var(--berry);border-radius:4px}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr) 72px;align-items:center;height:64px;padding:0 8px}
+nav.tabs .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;font-weight:600;color:var(--muted);padding:6px 0;text-transform:lowercase}
+nav.tabs .tab svg{width:22px;height:22px}
+nav.tabs .tab[aria-current="page"]{color:var(--berry)}
+.fab{width:52px;height:52px;border-radius:50%;background:var(--berry);color:var(--berry-ink);display:grid;place-items:center;justify-self:center;
+  box-shadow:0 6px 16px rgba(171,86,121,.35)}
+.fab svg{width:24px;height:24px}
+
+.scrim{position:fixed;inset:0;background:rgba(42,36,32,.45);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:640px;margin:0 auto;background:var(--pink);
+  border-radius:24px 24px 0 0;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;
+  transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet.open{transform:none}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px}
+.sheet-head h3{font-family:var(--script);font-weight:600;font-size:1.6rem;line-height:1;background:var(--berry);color:var(--berry-ink);
+  padding:6px 18px 8px;border-radius:999px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-body{overflow-y:auto;padding:10px 18px 18px;-webkit-overflow-scrolling:touch}
+.sheet-foot{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line);background:var(--pink)}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+
+.choice{display:grid;gap:10px}
+.choice button{text-align:left;background:var(--surface);border-radius:18px;padding:16px 18px;border:1.5px solid var(--line)}
+.choice button b{display:block;font-weight:800;font-size:1.2rem;letter-spacing:-.02em;text-transform:lowercase}
+.choice button span{color:var(--muted);font-size:.86rem}
+
+fieldset{border:none;margin-bottom:18px;background:var(--surface);border-radius:18px;padding:14px 14px 4px}
+legend{font-family:var(--script);font-weight:600;color:var(--berry);font-size:1.45rem;line-height:1;float:left;width:100%;margin-bottom:10px}
+.f{display:block;margin-bottom:12px;clear:both}
+.f > span{display:block;font-size:.78rem;font-weight:600;color:var(--soft);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:1rem;min-height:46px}
+.f textarea{min-height:80px;resize:vertical}
+form > .f{background:var(--surface);border-radius:18px;padding:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;clear:both}
+.datef{display:grid;grid-template-columns:1fr auto;gap:6px}
+.today{padding:0 14px;border-radius:999px;border:1.5px solid var(--rose);font-size:.8rem;font-weight:600;color:var(--berry);min-height:46px}
+.hint{font-size:.76rem;color:var(--muted);margin-top:-6px;margin-bottom:12px;clear:both}
+
+.timeline{display:flex;gap:5px;margin:0 0 16px}
+.timeline .st{flex:1;text-align:center;font-size:.7rem;font-weight:600;color:var(--muted)}
+.timeline .st i{display:block;height:7px;border-radius:4px;background:var(--surface);margin-bottom:5px}
+.timeline .st.done i{background:var(--berry)}
+.timeline .st.done{color:var(--ink)}
+.timeline .st.late i{background:var(--late)}
+.timeline .st.late{color:var(--late)}
+
+.btn{flex:1;min-height:48px;border-radius:999px;font-weight:600;font-size:.95rem}
+.btn.primary{background:var(--berry);color:var(--berry-ink)}
+.btn.ghost{border:1.5px solid var(--rose);color:var(--soft)}
+.btn.danger{flex:0 0 auto;padding:0 18px;color:var(--late);border:1.5px solid var(--rose);background:var(--surface)}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.88rem;font-weight:500;z-index:40;opacity:0;transition:all .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+.menu-list{display:grid;gap:8px}
+.menu-list button{text-align:left;background:var(--surface);border-radius:16px;padding:14px 16px;font-weight:600;border:1.5px solid var(--line)}
+.menu-list button small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.foot-brand{text-align:center;color:var(--berry);font-family:var(--script);font-size:1.2rem;font-weight:600;padding:10px 0 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="strip">wc comunicação e marketing<span>✦</span>ugc<span>✦</span>beauty<span>✦</span>lifestyle</div>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1 id="title">Resumo</h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="Mais opções">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    </button>
+  </header>
+  <p class="note" id="note" hidden></p>
+  <main id="view"></main>
+</div>
+
+<nav class="tabs" aria-label="Seções">
+  <div class="in">
+    <button class="tab" data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V10l8-6 8 6v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Resumo</button>
+    <button class="tab" data-tab="jobs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg>Trabalhos</button>
+    <button class="tab" data-tab="brands">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12l9-9h7a2 2 0 0 1 2 2v7l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg>Marcas</button>
+    <button class="tab" data-tab="expenses">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Gastos</button>
+    <button class="fab" id="fab" aria-label="Adicionar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-head"><h3 id="sheetTitle"></h3>
+    <button class="icon-btn" id="sheetClose" aria-label="Fechar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+<datalist id="brandList"></datalist>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = n => (Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const brl0 = n => (Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const num = v => { if(typeof v === "number") return isFinite(v)?v:0; let t = String(v??"").trim().replace(/[^\d,.-]/g,""); if(t.indexOf(",")>=0) t = t.replace(/\./g,"").replace(",","."); const n = parseFloat(t); return isNaN(n)?0:n; };
+const pad = n => String(n).padStart(2,"0");
+const todayISO = () => { const d = new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+const toDate = iso => { if(!iso) return null; const [y,m,d] = iso.split("-").map(Number); return new Date(y,m-1,d); };
+const daysBetween = (a,b) => Math.round((toDate(b)-toDate(a))/86400000);
+const fmtDate = iso => { if(!iso) return ""; const d = toDate(iso); return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}).replace(".",""); };
+const fmtDateY = iso => iso ? toDate(iso).toLocaleDateString("pt-BR") : "";
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const key = s => String(s||"").trim().toLowerCase();
+
+const FORMATS = ["Unboxing","Review","Product demo","Get ready with me","Storytelling","UGC para ads","Fotos","Outro"];
+const TYPES = {paga:"Paga", permuta:"Permuta", recebido:"Recebido (sem compromisso)", afiliado:"Afiliado/Comissão"};
+const LEGACY_TYPE = {ugc:"paga", publi:"paga", ambos:"paga"};
+const NETWORKS = ["Instagram","TikTok","Instagram e TikTok","Só UGC (não posto)"];
+const SOURCES = ["Direto com a marca (DM/e-mail)","Agência","Influencer Brasil","MIS","Seu Influencer","Pimbell","BrandLovers","Squid","Airfluencers","TikTok Creator Marketplace","Formulário Instagram","Indicação","Outra"];
+const PUB_CATS = ["Skincare","Cabelo","Maquiagem","Alimentos","Eletrônicos/Eletrodomésticos","Limpeza/Itens domésticos","Moda feminina","Maternidade","Outras"];
+const STAGES = {"":"Automático pelas datas", briefing:"Aguardando briefing", aprovacao:"Aguardando aprovação", postado:"Postado / entregue", cancelado:"Cancelado"};
+const CATS = ["Equipamento","Iluminação","Áudio","Software/Apps","Cursos","Cenário/Decoração","Figurino/Beleza","Produtos para gravar","Anúncios/Tráfego","Outros"];
+const FIXED_TYPES = ["Assinatura","CNPJ/Impostos","Contador","Internet/Celular","Software/Apps","Outros"];
+const PAY = ["Pix","Débito","Cartão de crédito","Boleto","Dinheiro"];
+
+/* ---------- estado ---------- */
+let items = [];          // trabalhos e gastos
+let mode = "loading";    // loading | cloud | local
+let col = null;
+let tab = "home";
+let period = "month";
+let jobFilter = "open";
+let jobSearch = "";
+let brandFilter = "";
+let downloads = null;
+
+/* ---------- armazenamento ---------- */
+const LS = "wc-gestao-v1";
+function loadLocal(){ try{ items = JSON.parse(localStorage.getItem(LS)||"[]"); }catch(e){ items = []; } }
+function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify(items)); }catch(e){} }
+
+function showNote(text){ const n = $("#note"); n.textContent = text; n.hidden = !text; }
+
+const SEED = [{"kind": "job", "id": "jimp0", "brand": "Kopenhagen Ícones", "product": "", "type": "paga", "category": "Alimentos", "network": "TikTok", "source": "MIS", "format": "", "deliverables": "1 reels", "contact": "", "stage": "postado", "approvedAt": "2026-08-19", "productAt": "", "noProduct": true, "deadline": "2026-09-08", "delivered": "2026-10-07", "postLink": "", "fee": 450.0, "refund": 100.0, "productValue": 100.0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-08-19", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "expense", "id": "eimp0", "desc": "ÍconesKopenhagen", "value": 100.0, "date": "2026-08-06", "cat": "Outros", "payMethod": "Débito", "installments": "", "notes": "Produto pra produzir conteúdo", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "fixed", "id": "fimp0", "name": "DAS MEI (CNPJ)", "type": "CNPJ/Impostos", "value": 0, "dueDay": 20, "payMethod": "Boleto", "active": true, "since": "", "notes": "", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp1", "brand": "React Philips Walita", "product": "", "type": "paga", "category": "Eletrônicos/Eletrodomésticos", "network": "TikTok", "source": "MIS", "format": "", "deliverables": "1 reels", "contact": "", "stage": "postado", "approvedAt": "2026-08-25", "productAt": "", "noProduct": true, "deadline": "2026-09-30", "delivered": "2026-09-30", "postLink": "", "fee": 360.0, "refund": 0, "productValue": 0.0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-08-25", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "expense", "id": "eimp1", "desc": "64 ganchos Hanah Franklin", "value": 52.98, "date": "2026-08-20", "cat": "", "payMethod": "Cartão de crédito", "installments": 6, "notes": "", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "fixed", "id": "fimp1", "name": "Canva Pro", "type": "Software/Apps", "value": 0.0, "dueDay": "", "payMethod": "Cartão de crédito", "active": true, "since": "", "notes": "", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp2", "brand": "Cria Copo", "product": "", "type": "permuta", "category": "Limpeza/Itens domésticos", "network": "Instagram e TikTok", "source": "Influencer Brasil", "format": "", "deliverables": "1 reels", "contact": "", "stage": "", "approvedAt": "2026-08-26", "productAt": "", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 0, "refund": 0, "productValue": 224.0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-08-26", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "expense", "id": "eimp2", "desc": "Influencer Brasil", "value": 239.4, "date": "2026-08-25", "cat": "", "payMethod": "", "installments": "", "notes": "", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "fixed", "id": "fimp2", "name": "CapCut Pro", "type": "Software/Apps", "value": 65.9, "dueDay": 5, "payMethod": "Cartão de crédito", "active": true, "since": "", "notes": "", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp3", "brand": "Labotrat Labopop", "product": "S.O.S Skin", "type": "recebido", "category": "Skincare", "network": "TikTok", "source": "Formulário Instagram", "format": "", "deliverables": "", "contact": "", "stage": "cancelado", "approvedAt": "2026-08-28", "productAt": "2026-08-28", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 0, "refund": 0, "productValue": 284.5, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "Kit veio com produto falhando, sem possibilidade de gravação de conteúdo", "createdAt": "2026-08-28", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "expense", "id": "eimp3", "desc": "Curso Rafaella Chagas", "value": 386.16, "date": "2026-08-26", "cat": "", "payMethod": "Cartão de crédito", "installments": 12, "notes": "", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "fixed", "id": "fimp3", "name": "Icloud", "type": "Assinatura", "value": 66.9, "dueDay": "", "payMethod": "Cartão de crédito", "active": true, "since": "", "notes": "Pagamento pendente", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp4", "brand": "Dove Cuidado que sente", "product": "4 Doves Sabonete Sérum", "type": "permuta", "category": "Skincare", "network": "Instagram e TikTok", "source": "MIS", "format": "", "deliverables": "2 Reels 1 Carrossel", "contact": "", "stage": "", "approvedAt": "2026-09-09", "productAt": "2026-10-04", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 0.0, "refund": 0.0, "productValue": 163.0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-09-09", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "expense", "id": "eimp4", "desc": "Microfone Lapela", "value": 138.81, "date": "2026-09-03", "cat": "", "payMethod": "Cartão de crédito", "installments": 5, "notes": "", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "fixed", "id": "fimp4", "name": "Meta Instagram Plus", "type": "Assinatura", "value": 59.0, "dueDay": "", "payMethod": "Cartão de crédito", "active": true, "since": "", "notes": "Pagamento pendente", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp5", "brand": "Acquaflora Brilho 3D", "product": "Kit Brillho 3D", "type": "permuta", "category": "Cabelo", "network": "Instagram e TikTok", "source": "Pimbell", "format": "", "deliverables": "1 video + 1 story + 1 foto", "contact": "", "stage": "", "approvedAt": "2026-09-17", "productAt": "2026-09-28", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 0, "refund": 0, "productValue": 270.0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-09-17", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "expense", "id": "eimp5", "desc": "Iphone 15", "value": 3046.0, "date": "2026-09-12", "cat": "Equipamento", "payMethod": "Cartão de crédito", "installments": 10, "notes": "Pago em 2 formas: Pix R$ 1500.00 + Cartão de crédito R$ 1546.00 em 10x", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp6", "brand": "OMO Todo Ciclo", "product": "", "type": "paga", "category": "Limpeza/Itens domésticos", "network": "TikTok", "source": "MIS", "format": "", "deliverables": "", "contact": "", "stage": "postado", "approvedAt": "2026-09-23", "productAt": "", "noProduct": true, "deadline": "", "delivered": "", "postLink": "", "fee": 245.0, "refund": 50.0, "productValue": 20.0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-09-23", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "expense", "id": "eimp6", "desc": "Plataforma Rafaella Chagas", "value": 776.28, "date": "2026-09-16", "cat": "", "payMethod": "Cartão de crédito", "installments": 12, "notes": "", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp7", "brand": "Ariela Lingerie", "product": "", "type": "permuta", "category": "Moda feminina", "network": "Instagram", "source": "Influencer Brasil", "format": "", "deliverables": "", "contact": "", "stage": "", "approvedAt": "2026-09-26", "productAt": "2026-09-28", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 0, "refund": 0, "productValue": 0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-09-26", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp8", "brand": "Creamy", "product": "Sérum Clareador TX", "type": "paga", "category": "Skincare", "network": "Instagram", "source": "Seu Influencer", "format": "", "deliverables": "1 reels + 30 fotos", "contact": "", "stage": "briefing", "approvedAt": "2026-10-01", "productAt": "2026-10-09", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 250.0, "refund": 0.0, "productValue": 145.0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-10-01", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp9", "brand": "Dove Renova e Repara", "product": "Kit skincare", "type": "permuta", "category": "Cabelo", "network": "Instagram e TikTok", "source": "MIS", "format": "", "deliverables": "2 reels e 1 story", "contact": "", "stage": "", "approvedAt": "2026-10-02", "productAt": "", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 0, "refund": 0, "productValue": 0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-10-02", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp10", "brand": "Ban-Aid Seu estilo floresce aqui", "product": "", "type": "permuta", "category": "Limpeza/Itens domésticos", "network": "Instagram e TikTok", "source": "MIS", "format": "", "deliverables": "2 reels", "contact": "", "stage": "", "approvedAt": "2026-10-09", "productAt": "", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 0, "refund": 0, "productValue": 0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-10-09", "updatedAt": "2026-11-30T02:32:41.259927"}, {"kind": "job", "id": "jimp11", "brand": "Dove Primeiras Impressões", "product": "", "type": "paga", "category": "Skincare", "network": "TikTok", "source": "MIS", "format": "", "deliverables": "1 reels + 2 avaliações", "contact": "", "stage": "briefing", "approvedAt": "2026-10-09", "productAt": "", "noProduct": false, "deadline": "", "delivered": "", "postLink": "", "fee": 410.0, "refund": 50.0, "productValue": 0, "payForecast": "", "paidAt": "", "nfAt": "", "nfNum": "", "notes": "", "createdAt": "2026-10-09", "updatedAt": "2026-11-30T02:32:41.259927"}];
+
+async function init(){
+  mode = "local"; loadLocal();
+  try{ if(!localStorage.getItem(LS+"-seed1")){
+    const have = new Set(items.map(x => x.id));
+    SEED.forEach(x => { if(!have.has(x.id)) items.push(x); });
+    saveLocal(); localStorage.setItem(LS+"-seed1","1");
+  } }catch(e){}
+  try{ localStorage.setItem(LS+"-test","1"); localStorage.removeItem(LS+"-test"); }
+  catch(e){ showNote("Este navegador não está deixando salvar. Saia da aba anônima para os dados ficarem guardados."); }
+  downloads = { save: ({filename, data, type}) => {
+    const blob = new Blob([data], {type: type || "text/csv;charset=utf-8"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    return Promise.resolve();
+  }};
+  render();
+}
+
+function backupExport(){
+  const data = JSON.stringify({app:"wc-gestao", version:1, exportedAt:new Date().toISOString(), items}, null, 1);
+  downloads.save({filename:"wc-backup-"+todayISO()+".json", data, type:"application/json"}).then(() => toast("Backup salvo"));
+}
+function backupImport(){
+  const inp = document.createElement("input"); inp.type = "file";
+  inp.style.cssText = "position:fixed;left:-9999px;opacity:0";
+  document.body.appendChild(inp);
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0]; inp.remove(); if(!f){ toast("Nenhum arquivo escolhido"); return; }
+    toast("Lendo o arquivo…");
+    const r = new FileReader();
+    r.onload = () => {
+      try{
+        const parsed = JSON.parse(r.result);
+        const list = Array.isArray(parsed) ? parsed : parsed.items;
+        if(!Array.isArray(list)) throw new Error("formato");
+        const ok = list.filter(x => x && typeof x === "object" && typeof x.id === "string" && ["job","expense","fixed"].indexOf(x.kind) >= 0);
+        const map = new Map(items.map(x => [x.id, x]));
+        ok.forEach(x => map.set(x.id, x));
+        items = [...map.values()]; saveLocal(); closeSheet(); render();
+        toast(ok.length + " registros importados");
+      }catch(e){ toast("Esse arquivo não é um backup do app"); }
+    };
+    r.onerror = () => toast("Não consegui ler esse arquivo");
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+async function persist(item){
+  const i = items.findIndex(x => x.id === item.id);
+  if(i >= 0) items[i] = item; else items.push(item);
+  render();
+  if(mode === "cloud"){
+    const body = Object.assign({}, item); delete body.id;
+    try{ await col.doc(item.id).set(body); }
+    catch(e){ toast(e && e.code === "quota_exceeded" ? "Espaço cheio: apague registros antigos" : "Não salvou. Tente de novo"); }
+  } else saveLocal();
+}
+async function removeItem(id){
+  items = items.filter(x => x.id !== id);
+  render();
+  if(mode === "cloud"){ try{ await col.doc(id).delete(); }catch(e){ toast("Não apagou. Tente de novo"); } }
+  else saveLocal();
+}
+
+/* ---------- regras de status ---------- */
+const jobs = () => items.filter(x => x.kind === "job");
+const expenses = () => items.filter(x => x.kind === "expense");
+const fixeds = () => items.filter(x => x.kind === "fixed");
+const typeOf = j => LEGACY_TYPE[j.type] || j.type || "paga";
+const hasFee = j => (typeOf(j) === "paga" || typeOf(j) === "afiliado") && num(j.fee) > 0;
+const isDone = j => !!j.delivered || j.stage === "postado";
+const needsLink = j => isDone(j) && !j.postLink && j.network && j.network.indexOf("Só UGC") < 0;
+
+function status(j){
+  const t = todayISO();
+  if(j.stage === "cancelado") return {k:"cancel", label:"Cancelado", cls:"info", sev:10};
+  if(!isDone(j)){
+    if(j.deadline && j.deadline < t) return {k:"late", label:"Atrasado", cls:"late", sev:0};
+    if(j.deadline && daysBetween(t, j.deadline) <= 3) return {k:"soon", label:"Prazo perto", cls:"warn", sev:1};
+    if(j.stage === "briefing") return {k:"brief", label:"Aguardando briefing", cls:"info", sev:3};
+    if(j.stage === "aprovacao") return {k:"approval", label:"Aguardando aprovação", cls:"info", sev:3};
+    if(!j.productAt && !j.noProduct) return {k:"waitprod", label:"Aguardando produto", cls:"info", sev:3};
+    return {k:"prod", label:"Em produção", cls:"neutral", sev:2};
+  }
+  if(hasFee(j) && !j.paidAt){
+    if(j.payForecast && j.payForecast < t) return {k:"topay", label:"Pagamento atrasado", cls:"late", sev:4};
+    return {k:"topay", label:"A receber", cls:"warn", sev:4};
+  }
+  if(hasFee(j) && !j.nfAt) return {k:"nonf", label:"Emitir nota", cls:"warn", sev:5};
+  return {k:"done", label:"Concluído", cls:"ok", sev:9};
+}
+const deliveredLate = j => j.delivered && j.deadline && j.delivered > j.deadline;
+
+function inPeriod(iso){
+  if(!iso) return false;
+  if(period === "all") return true;
+  const d = toDate(iso), n = new Date();
+  if(period === "month") return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth();
+  if(period === "lastmonth"){ const lm = new Date(n.getFullYear(), n.getMonth()-1, 1); return d.getFullYear()===lm.getFullYear() && d.getMonth()===lm.getMonth(); }
+  if(period === "year") return d.getFullYear() === n.getFullYear();
+  return true;
+}
+function monthsIn(since){
+  const n = new Date(), cur = n.getFullYear()*12 + n.getMonth();
+  const s0 = since ? (Number(since.slice(0,4))*12 + Number(since.slice(5,7)) - 1) : cur;
+  let from, to;
+  if(period === "month"){ from = to = cur; }
+  else if(period === "lastmonth"){ from = to = cur - 1; }
+  else if(period === "year"){ from = n.getFullYear()*12; to = cur; }
+  else { from = s0; to = cur; }
+  from = Math.max(from, s0);
+  return Math.max(0, to - from + 1);
+}
+const fixedInPeriod = () => fixeds().filter(f => f.active !== false).reduce((s,f) => s + num(f.value) * monthsIn(f.since), 0);
+const PERIODS = [["month","Este mês"],["lastmonth","Mês passado"],["year","Este ano"],["all","Tudo"]];
+
+/* ---------- render ---------- */
+function render(){
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
+  const v = $("#view");
+  if(mode === "loading"){ v.innerHTML = '<div class="empty">Carregando…</div>'; return; }
+  ({home:renderHome, jobs:renderJobs, brands:renderBrands, expenses:renderExpenses})[tab](v);
+  const brands = [...new Set(jobs().map(j => (j.brand||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  $("#brandList").innerHTML = brands.map(b => '<option value="'+esc(b)+'">').join("");
+}
+function setHead(t, s){ $("#title").textContent = t; $("#subtitle").textContent = s; }
+
+function periodChips(){
+  return '<div class="seg" role="group" aria-label="Período">' +
+    PERIODS.map(([k,l]) => '<button class="chip" data-period="'+k+'" aria-pressed="'+(period===k)+'">'+l+'</button>').join("") + '</div>';
+}
+
+function jobRow(j){
+  const s = status(j), t = todayISO();
+  let meta = [];
+  if(!isDone(j) && j.deadline && j.stage !== "cancelado"){
+    const d = daysBetween(t, j.deadline);
+    const txt = d < 0 ? (Math.abs(d)+(Math.abs(d)===1?" dia":" dias")+" de atraso") : d === 0 ? "entrega hoje" : d === 1 ? "entrega amanhã" : "entrega "+fmtDate(j.deadline);
+    meta.push('<b class="'+(d<0?"late":d<=3?"warn":"")+'">'+txt+'</b>');
+  } else if(j.delivered){
+    meta.push("entregue "+fmtDate(j.delivered) + (deliveredLate(j) ? ' <b class="late">fora do prazo</b>' : ""));
+  } else if(j.stage === "postado") meta.push("postado");
+  if(needsLink(j)) meta.push('<b class="warn">falta link do post</b>');
+  if(j.network) meta.push(esc(j.network));
+  const tp = typeOf(j);
+  const val = hasFee(j) ? brl0(j.fee) : tp === "permuta" ? "Permuta" : tp === "recebido" ? "Recebido" : "—";
+  return '<button class="row '+(s.cls==="late"?"late":s.cls==="warn"?"warn":"")+'" data-edit="'+esc(j.id)+'">' +
+    '<div class="t">'+esc(j.brand||"Sem marca")+(j.product?' <span>· '+esc(j.product)+'</span>':'')+'</div>' +
+    '<div class="v">'+val+'</div>' +
+    '<div class="m">'+meta.join(" · ")+'</div>' +
+    '<span class="pill '+s.cls+'">'+s.label+'</span></button>';
+}
+
+function renderHome(v){
+  setHead("Resumo", new Date().toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"}));
+  const J = jobs(), E = expenses();
+  const received = J.filter(j => hasFee(j) && inPeriod(j.paidAt)).reduce((s,j)=>s+num(j.fee),0);
+  const fixedSpent = fixedInPeriod();
+  const spent = E.filter(e => inPeriod(e.date)).reduce((s,e)=>s+num(e.value),0) + fixedSpent;
+  const profit = received - spent;
+  const toReceive = J.filter(j => hasFee(j) && !j.paidAt);
+  const toReceiveSum = toReceive.reduce((s,j)=>s+num(j.fee),0);
+  const prods = J.filter(j => inPeriod(j.productAt));
+  const prodVal = prods.reduce((s,j)=>s+num(j.productValue),0);
+  const delivered = J.filter(j => inPeriod(j.delivered));
+  const lateDel = delivered.filter(deliveredLate).length;
+
+  let h = periodChips();
+  h += '<section class="stats" aria-label="Resumo financeiro">' +
+    '<div class="stat big"><div class="l">lucro no período</div><div class="n '+(profit<0?"neg":"")+'">'+brl(profit)+'</div>' +
+      '<div class="f">'+brl0(received)+' recebidos − '+brl0(spent)+' investidos</div></div>' +
+    '<div class="stat rose"><div class="n">'+brl0(toReceiveSum)+'</div><div class="l">a receber<small>'+toReceive.length+' '+(toReceive.length===1?"trabalho":"trabalhos")+'</small></div></div>' +
+    '<div class="stat lilac"><div class="n">'+brl0(spent)+'</div><div class="l">investido'+(fixedSpent?'<small>'+brl0(fixedSpent)+' em gastos fixos</small>':'')+'</div></div>' +
+    '<div class="stat white"><div class="n">'+prods.length+'</div><div class="l">produtos recebidos'+(prodVal?'<small>'+brl0(prodVal)+' em produtos</small>':'')+'</div></div>' +
+    '<div class="stat pink"><div class="n">'+delivered.length+'</div><div class="l">entregues'+(lateDel?'<small>'+lateDel+' fora do prazo</small>':'')+'</div></div>' +
+    '</section>';
+
+  const pend = J.map(j => [j, status(j)]).filter(([,s]) => s.sev < 9).sort((a,b) => a[1].sev - b[1].sev || (a[0].deadline||"9").localeCompare(b[0].deadline||"9"));
+  const urgent = pend.filter(([,s]) => s.sev <= 1);
+  const money = pend.filter(([,s]) => s.k === "topay" || s.k === "nonf");
+
+  if(!J.length && !E.length){
+    h += '<div class="empty"><strong>Comece pelo seu primeiro trabalho</strong>Toque no + para cadastrar uma marca, o produto e o prazo de entrega.</div>';
+  } else {
+    h += '<h2 class="sec">Precisa de atenção <span class="count">'+urgent.length+'</span></h2>';
+    h += urgent.length ? '<div class="list">'+urgent.map(([j])=>jobRow(j)).join("")+'</div>'
+      : '<div class="empty">Nenhum atraso e nenhum prazo nos próximos 3 dias.</div>';
+    if(money.length){
+      h += '<h2 class="sec">Cachê e nota pendentes <span class="count">'+money.length+'</span></h2>';
+      h += '<div class="list">'+money.map(([j])=>jobRow(j)).join("")+'</div>';
+    }
+    const rest = pend.filter(([,s]) => s.sev === 2 || s.sev === 3);
+    if(rest.length){
+      h += '<h2 class="sec">Em andamento <span class="count">'+rest.length+'</span></h2>';
+      h += '<div class="list">'+rest.map(([j])=>jobRow(j)).join("")+'</div>';
+    }
+  }
+  v.innerHTML = h;
+}
+
+const JOB_FILTERS = [
+  ["open","Em aberto", s => s.sev < 4],
+  ["late","Atrasados", s => s.k === "late"],
+  ["topay","A receber", s => s.k === "topay"],
+  ["nonf","Sem nota", (s,j) => hasFee(j) && !j.nfAt],
+  ["done","Concluídos", s => s.k === "done"],
+  ["all","Todos", () => true]
+];
+function renderJobs(v){
+  const J = jobs();
+  setHead("Trabalhos", J.length + (J.length===1?" cadastrado":" cadastrados"));
+  let h = '<label class="vh" for="q">Buscar</label><input class="search" id="q" type="search" placeholder="Buscar marca ou produto" value="'+esc(jobSearch)+'">';
+  if(brandFilter) h += '<div class="seg"><button class="chip" aria-pressed="true" data-clearbrand>'+esc(brandFilter)+' ✕</button></div>';
+  h += '<div class="seg" role="group" aria-label="Filtro">' + JOB_FILTERS.map(([k,l,fn]) => {
+    const c = J.filter(j => fn(status(j), j)).length;
+    return '<button class="chip" data-jf="'+k+'" aria-pressed="'+(jobFilter===k)+'">'+l+'<span class="ct">'+c+'</span></button>';
+  }).join("") + '</div>';
+  const fn = JOB_FILTERS.find(f => f[0] === jobFilter)[2];
+  const q = key(jobSearch);
+  let list = J.filter(j => fn(status(j), j))
+    .filter(j => !q || key(j.brand).includes(q) || key(j.product).includes(q))
+    .filter(j => !brandFilter || key(j.brand) === key(brandFilter));
+  list.sort((a,b) => {
+    const sa = status(a), sb = status(b);
+    if(sa.sev !== sb.sev) return sa.sev - sb.sev;
+    if(sa.k === "done") return (b.delivered||"").localeCompare(a.delivered||"");
+    return (a.deadline||"9").localeCompare(b.deadline||"9");
+  });
+  h += list.length ? '<div class="list">'+list.map(jobRow).join("")+'</div>'
+    : '<div class="empty">'+(J.length ? "Nada por aqui com esse filtro." : "<strong>Nenhum trabalho ainda</strong>Toque no + para cadastrar o primeiro.")+'</div>';
+  v.innerHTML = h;
+  const qi = $("#q");
+  qi.addEventListener("input", () => { jobSearch = qi.value; const pos = qi.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(pos,pos); });
+}
+
+function renderBrands(v){
+  const map = new Map();
+  jobs().forEach(j => {
+    const k = key(j.brand) || "(sem marca)";
+    if(!map.has(k)) map.set(k, {name:(j.brand||"Sem marca").trim(), jobs:[], fee:0, paid:0, last:""});
+    const b = map.get(k);
+    b.jobs.push(j);
+    if(hasFee(j)){ b.fee += num(j.fee); if(j.paidAt) b.paid += num(j.fee); }
+    const d = j.delivered || j.productAt || j.deadline || "";
+    if(d > b.last) b.last = d;
+  });
+  const arr = [...map.values()].sort((a,b) => b.last.localeCompare(a.last));
+  setHead("Marcas", arr.length + (arr.length===1?" marca atendida":" marcas atendidas"));
+  if(!arr.length){ v.innerHTML = '<div class="empty"><strong>Suas marcas aparecem aqui</strong>Cada trabalho cadastrado entra automaticamente na lista da marca.</div>'; return; }
+  v.innerHTML = '<div class="list">' + arr.map(b => {
+    const products = [...new Set(b.jobs.map(j => j.product).filter(Boolean))];
+    const open = b.fee - b.paid;
+    return '<button class="row brand-row" data-brand="'+esc(b.name)+'">' +
+      '<div class="t">'+esc(b.name)+'</div>' +
+      '<div class="v">'+(b.fee?brl0(b.fee):"Permuta")+'</div>' +
+      '<div class="m">'+b.jobs.length+(b.jobs.length===1?" trabalho":" trabalhos")+(products.length?" · "+esc(products.slice(0,3).join(", "))+(products.length>3?"…":""):"")+'</div>' +
+      (open>0 ? '<span class="pill warn">'+brl0(open)+' a receber</span>' : b.jobs.every(j=>status(j).sev>=9) ? '<span class="pill ok">Em dia</span>' : '<span class="pill neutral">Em andamento</span>') +
+      '</button>';
+  }).join("") + '</div>';
+}
+
+function renderExpenses(v){
+  const E = expenses().filter(e => inPeriod(e.date)).sort((a,b) => (b.date||"").localeCompare(a.date||""));
+  const F = fixeds().slice().sort((a,b) => (a.dueDay||40) - (b.dueDay||40));
+  const fixedSpent = fixedInPeriod();
+  const total = E.reduce((s,e)=>s+num(e.value),0) + fixedSpent;
+  setHead("Gastos", brl(total) + " investidos no período");
+  let h = periodChips();
+  const byCat = {};
+  E.forEach(e => { byCat[e.cat||"Outros"] = (byCat[e.cat||"Outros"]||0) + num(e.value); });
+  if(fixedSpent) byCat["Gastos fixos"] = fixedSpent;
+  const cats = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  if(cats.length){
+    const max = cats[0][1] || 1;
+    h += '<div class="bars">' + cats.map(([c,val]) =>
+      '<div class="bar"><span>'+esc(c)+'</span><b>'+brl0(val)+'</b><div class="track"><div class="fill" style="width:'+Math.max(3,val/max*100)+'%"></div></div></div>').join("") + '</div>';
+  }
+  // gastos fixos
+  const active = F.filter(f => f.active !== false);
+  const perMonth = active.reduce((s,f)=>s+num(f.value),0);
+  h += '<h2 class="sec">gastos fixos <span class="count">'+brl(perMonth)+'/mês</span></h2>';
+  if(F.length){
+    const now = new Date();
+    h += '<div class="list">' + F.map(f => {
+      let due = "", cls = "";
+      if(f.active !== false && f.dueDay){
+        let d = new Date(now.getFullYear(), now.getMonth(), Number(f.dueDay));
+        if(d < new Date(now.getFullYear(), now.getMonth(), now.getDate())) d = new Date(now.getFullYear(), now.getMonth()+1, Number(f.dueDay));
+        const iso = d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+        const n = daysBetween(todayISO(), iso);
+        due = n === 0 ? "vence hoje" : n === 1 ? "vence amanhã" : "vence em "+n+" dias";
+        if(n <= 5) cls = "warn";
+      }
+      return '<button class="row '+cls+'" data-edit="'+esc(f.id)+'"><div class="t">'+esc(f.name)+'</div><div class="v">'+(num(f.value)?brl(f.value):"—")+'</div>' +
+        '<div class="m">'+[f.type, f.payMethod].filter(Boolean).map(esc).join(" · ")+'</div>' +
+        (f.active === false ? '<span class="pill info">Pausado</span>' : due ? '<span class="pill '+(cls||"neutral")+'">'+due+'</span>' : '<span></span>') + '</button>';
+    }).join("") + '</div>';
+  } else {
+    h += '<div class="empty"><strong>Nenhum gasto fixo</strong>Cadastre assinaturas, DAS do MEI, contador e o que você paga todo mês.</div>';
+  }
+  h += '<h2 class="sec">investimentos <span class="count">'+E.length+'</span></h2>';
+  if(E.length){
+    h += '<div class="list">' + E.map(e =>
+      '<button class="row" data-edit="'+esc(e.id)+'"><div class="t">'+esc(e.desc||e.cat)+'</div><div class="v">'+brl(e.value)+'</div>' +
+      '<div class="m">'+[fmtDateY(e.date), e.cat, e.payMethod ? e.payMethod + (num(e.installments)>1 ? " em "+num(e.installments)+"x" : "") : ""].filter(Boolean).map(esc).join(" · ")+'</div><span></span></button>').join("") + '</div>';
+  } else {
+    h += '<div class="empty"><strong>Nenhum investimento neste período</strong>Registre equipamentos, cursos, cenário e tudo que você compra para o trabalho.</div>';
+  }
+  v.innerHTML = h;
+}
+
+/* ---------- sheet ---------- */
+let lastFocus = null;
+function openSheet(title, body, foot){
+  lastFocus = document.activeElement;
+  $("#sheetTitle").textContent = title;
+  $("#sheetBody").innerHTML = body;
+  $("#sheetFoot").innerHTML = foot || "";
+  $("#sheetFoot").style.display = foot ? "" : "none";
+  $("#sheetBody").scrollTop = 0;
+  $("#scrim").classList.add("open"); $("#sheet").classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => $("#sheetClose").focus(), 50);
+}
+function closeSheet(){
+  $("#scrim").classList.remove("open"); $("#sheet").classList.remove("open");
+  document.body.style.overflow = "";
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+function dateField(name, label, val){
+  return '<label class="f"><span>'+label+'</span><div class="datef"><input type="date" name="'+name+'" value="'+esc(val||"")+'"><button type="button" class="today" data-today="'+name+'">Hoje</button></div></label>';
+}
+
+function timeline(j){
+  const t = todayISO();
+  const steps = [
+    ["Produto", !!j.productAt || !!j.noProduct, false],
+    ["Entrega", isDone(j), (!isDone(j) && j.deadline && j.deadline < t) || deliveredLate(j)],
+    ["Cachê", hasFee(j) ? !!j.paidAt : isDone(j), false],
+    ["Nota", hasFee(j) ? !!j.nfAt : isDone(j), false]
+  ];
+  return '<div class="timeline">' + steps.map(([l,d,late]) => '<div class="st '+(late?"late":d?"done":"")+'"><i></i>'+l+'</div>').join("") + '</div>';
+}
+
+const optList = (arr, cur, blank) => (blank ? '<option value="">—</option>' : '') + arr.map(o => '<option'+(o===cur?" selected":"")+'>'+esc(o)+'</option>').join("") + (cur && arr.indexOf(cur) < 0 ? '<option selected>'+esc(cur)+'</option>' : '');
+const optMap = (obj, cur) => Object.entries(obj).map(([k,l]) => '<option value="'+k+'"'+(k===cur?" selected":"")+'>'+esc(l)+'</option>').join("");
+
+function openJob(j){
+  const isNew = !j;
+  j = j || {kind:"job", id:newId("j"), type:"paga", createdAt:todayISO()};
+  const body = (isNew ? "" : timeline(j)) + '<form id="jf" autocomplete="off">' +
+    '<fieldset><legend>marca e produto</legend>' +
+      '<label class="f"><span>Marca / campanha</span><input name="brand" list="brandList" required value="'+esc(j.brand)+'" placeholder="Ex.: Dove Cuidado que sente"></label>' +
+      '<label class="f"><span>Produto recebido</span><input name="product" value="'+esc(j.product)+'" placeholder="Ex.: Kit Brilho 3D"></label>' +
+      '<label class="f" style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="noProduct" style="width:22px;min-height:22px"'+(j.noProduct?" checked":"")+'><span style="margin:0">Não precisa receber produto</span></label>' +
+      '<div class="grid2">' +
+        '<label class="f"><span>Tipo de parceria</span><select name="type">'+optMap(TYPES, typeOf(j))+'</select></label>' +
+        '<label class="f"><span>Categoria da publi</span><select name="category">'+optList(PUB_CATS, j.category, true)+'</select></label>' +
+        '<label class="f"><span>Rede social</span><select name="network">'+optList(NETWORKS, j.network, true)+'</select></label>' +
+        '<label class="f"><span>Onde consegui</span><select name="source">'+optList(SOURCES, j.source, true)+'</select></label>' +
+      '</div>' +
+      '<div class="grid2">' +
+        '<label class="f"><span>Formato</span><select name="format">'+optList(FORMATS, j.format, true)+'</select></label>' +
+        '<label class="f"><span>Valor do produto (R$)</span><input name="productValue" inputmode="decimal" value="'+esc(j.productValue||"")+'" placeholder="0,00"></label>' +
+      '</div>' +
+      '<label class="f"><span>Entregáveis</span><input name="deliverables" value="'+esc(j.deliverables)+'" placeholder="Ex.: 2 reels + 1 story"></label>' +
+      '<label class="f"><span>Contato da marca</span><input name="contact" value="'+esc(j.contact)+'" placeholder="@, e-mail ou telefone"></label>' +
+    '</fieldset>' +
+    '<fieldset><legend>entrega</legend>' +
+      '<label class="f"><span>Etapa</span><select name="stage">'+optMap(STAGES, j.stage||"")+'</select></label>' +
+      dateField("approvedAt","Perfil aprovado em", j.approvedAt) +
+      dateField("productAt","Recebi o produto em", j.productAt) +
+      '<label class="f"><span>Prazo de entrega</span><input type="date" name="deadline" value="'+esc(j.deadline||"")+'"></label>' +
+      dateField("delivered","Postei / entreguei em", j.delivered) +
+      '<label class="f"><span>Link do post</span><input name="postLink" type="url" inputmode="url" value="'+esc(j.postLink)+'" placeholder="https://"></label>' +
+    '</fieldset>' +
+    '<fieldset><legend>pagamento</legend>' +
+      '<div class="grid2">' +
+        '<label class="f"><span>Cachê (R$)</span><input name="fee" inputmode="decimal" value="'+esc(j.fee||"")+'" placeholder="0,00"></label>' +
+        '<label class="f"><span>Reembolso incluso (R$)</span><input name="refund" inputmode="decimal" value="'+esc(j.refund||"")+'" placeholder="0,00"></label>' +
+      '</div>' +
+      '<label class="f"><span>Previsão de pagamento</span><input type="date" name="payForecast" value="'+esc(j.payForecast||"")+'"></label>' +
+      dateField("paidAt","Recebi o cachê em", j.paidAt) +
+      dateField("nfAt","Emiti a nota em", j.nfAt) +
+      '<label class="f"><span>Número da nota</span><input name="nfNum" value="'+esc(j.nfNum)+'"></label>' +
+    '</fieldset>' +
+    '<label class="f"><span>Observações</span><textarea name="notes" placeholder="Briefing, combinados, contrato…">'+esc(j.notes)+'</textarea></label>' +
+  '</form>';
+  const foot = (isNew ? "" : '<button class="btn danger" id="del">Apagar</button>') + '<button class="btn primary" id="save">'+(isNew?"Salvar trabalho":"Salvar alterações")+'</button>';
+  openSheet(isNew ? "novo trabalho" : (j.brand||"trabalho"), body, foot);
+  $("#save").onclick = () => {
+    const f = $("#jf");
+    if(!f.brand.value.trim()){ f.brand.focus(); toast("Coloque o nome da marca"); return; }
+    const out = Object.assign({}, j);
+    ["brand","product","type","category","network","source","format","deliverables","contact","stage","approvedAt","productAt","deadline","delivered","postLink","payForecast","paidAt","nfAt","nfNum","notes"].forEach(k => out[k] = f[k].value.trim());
+    out.noProduct = f.noProduct.checked;
+    out.fee = num(f.fee.value); out.refund = num(f.refund.value); out.productValue = num(f.productValue.value);
+    out.updatedAt = new Date().toISOString();
+    persist(out); closeSheet(); toast(isNew ? "Trabalho salvo" : "Alterações salvas");
+  };
+  if(!isNew) $("#del").onclick = () => { if(confirm("Apagar este trabalho? Não dá para desfazer.")){ removeItem(j.id); closeSheet(); toast("Trabalho apagado"); } };
+}
+
+function openExpense(e){
+  const isNew = !e;
+  e = e || {kind:"expense", id:newId("e"), date:todayISO(), cat:""};
+  const body = '<form id="ef" autocomplete="off">' +
+    '<label class="f"><span>O que foi</span><input name="desc" required value="'+esc(e.desc)+'" placeholder="Ex.: Ring light"></label>' +
+    '<div class="grid2">' +
+      '<label class="f"><span>Valor (R$)</span><input name="value" inputmode="decimal" required value="'+esc(e.value||"")+'" placeholder="0,00"></label>' +
+      '<label class="f"><span>Data</span><input type="date" name="date" value="'+esc(e.date||"")+'"></label>' +
+      '<label class="f"><span>Forma de pagamento</span><select name="payMethod">'+optList(PAY, e.payMethod, true)+'</select></label>' +
+      '<label class="f"><span>Parcelas</span><input name="installments" inputmode="numeric" value="'+esc(e.installments||"")+'" placeholder="1"></label>' +
+    '</div>' +
+    '<label class="f"><span>Categoria</span><select name="cat">'+optList(CATS, e.cat)+'</select></label>' +
+    '<label class="f"><span>Observações</span><textarea name="notes">'+esc(e.notes)+'</textarea></label>' +
+  '</form>';
+  const foot = (isNew ? "" : '<button class="btn danger" id="del">Apagar</button>') + '<button class="btn primary" id="save">'+(isNew?"Salvar gasto":"Salvar alterações")+'</button>';
+  openSheet(isNew ? "novo gasto" : "editar gasto", body, foot);
+  $("#save").onclick = () => {
+    const f = $("#ef");
+    if(!f.desc.value.trim()){ f.desc.focus(); toast("Diga o que foi o gasto"); return; }
+    if(!num(f.value.value)){ f.value.focus(); toast("Coloque o valor"); return; }
+    const out = Object.assign({}, e, {desc:f.desc.value.trim(), value:num(f.value.value), date:f.date.value||todayISO(), cat:f.cat.value, payMethod:f.payMethod.value, installments:num(f.installments.value)||"", notes:f.notes.value.trim(), updatedAt:new Date().toISOString()});
+    persist(out); closeSheet(); toast(isNew ? "Gasto salvo" : "Alterações salvas");
+  };
+  if(!isNew) $("#del").onclick = () => { if(confirm("Apagar este gasto?")){ removeItem(e.id); closeSheet(); toast("Gasto apagado"); } };
+}
+
+function openFixed(x){
+  const isNew = !x;
+  const t = todayISO();
+  x = x || {kind:"fixed", id:newId("f"), active:true, since:t.slice(0,7)};
+  const body = '<form id="ff" autocomplete="off">' +
+    '<label class="f"><span>Nome</span><input name="name" required value="'+esc(x.name)+'" placeholder="Ex.: CapCut Pro"></label>' +
+    '<div class="grid2">' +
+      '<label class="f"><span>Valor por mês (R$)</span><input name="value" inputmode="decimal" value="'+esc(x.value||"")+'" placeholder="0,00"></label>' +
+      '<label class="f"><span>Dia do vencimento</span><input name="dueDay" inputmode="numeric" value="'+esc(x.dueDay||"")+'" placeholder="Ex.: 5"></label>' +
+      '<label class="f"><span>Tipo</span><select name="type">'+optList(FIXED_TYPES, x.type)+'</select></label>' +
+      '<label class="f"><span>Forma de pagamento</span><select name="payMethod">'+optList(PAY, x.payMethod, true)+'</select></label>' +
+    '</div>' +
+    '<label class="f"><span>Pago desde (mês)</span><input type="month" name="since" value="'+esc(x.since||"")+'"></label>' +
+    '<p class="hint">Conta como gasto em cada mês a partir daqui.</p>' +
+    '<label class="f" style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="active" style="width:22px;min-height:22px"'+(x.active!==false?" checked":"")+'><span style="margin:0">Ativo</span></label>' +
+    '<label class="f"><span>Observações</span><textarea name="notes">'+esc(x.notes)+'</textarea></label>' +
+  '</form>';
+  const foot = (isNew ? "" : '<button class="btn danger" id="del">Apagar</button>') + '<button class="btn primary" id="save">'+(isNew?"Salvar gasto fixo":"Salvar alterações")+'</button>';
+  openSheet(isNew ? "novo gasto fixo" : (x.name||"gasto fixo"), body, foot);
+  $("#save").onclick = () => {
+    const f = $("#ff");
+    if(!f.name.value.trim()){ f.name.focus(); toast("Coloque o nome"); return; }
+    const day = Math.min(31, Math.max(0, parseInt(f.dueDay.value,10)||0));
+    const out = Object.assign({}, x, {name:f.name.value.trim(), value:num(f.value.value), dueDay:day||"", type:f.type.value, payMethod:f.payMethod.value, since:f.since.value, active:f.active.checked, notes:f.notes.value.trim(), updatedAt:new Date().toISOString()});
+    persist(out); closeSheet(); toast(isNew ? "Gasto fixo salvo" : "Alterações salvas");
+  };
+  if(!isNew) $("#del").onclick = () => { if(confirm("Apagar este gasto fixo?")){ removeItem(x.id); closeSheet(); toast("Gasto fixo apagado"); } };
+}
+
+function openAdd(kinds){
+  const all = {job:['Trabalho','Marca, produto, prazo, cachê e nota'], expense:['Investimento','Equipamento, cursos, cenário e outras compras'], fixed:['Gasto fixo','Assinaturas, DAS do MEI, contador']};
+  openSheet("adicionar", '<div class="choice">' + (kinds||["job","expense","fixed"]).map(k =>
+    '<button data-add="'+k+'"><b>'+all[k][0]+'</b><span>'+all[k][1]+'</span></button>').join("") + '</div>');
+}
+
+function openMenu(){
+  openSheet("mais opções", '<div class="menu-list">' +
+    '<button data-menu="backup">Fazer backup<small>Baixa um arquivo com todos os seus dados. Guarde no Drive ou no e-mail</small></button>' +
+    '<button data-menu="import">Restaurar backup<small>Traz de volta os dados de um arquivo de backup</small></button>' +
+    '<button data-menu="csv">Exportar planilha (CSV)<small>Trabalhos, investimentos e gastos fixos, para o contador ou o Excel</small></button>' +
+    '<button data-menu="home">Colocar na tela inicial<small>Como abrir como app no celular</small></button>' +
+    '</div><p class="hint" style="margin-top:14px">Os dados ficam salvos neste aparelho e neste navegador. Faça um backup de vez em quando.</p><p class="foot-brand">wc comunicação e marketing</p>');
+}
+
+function csvExport(){
+  const q = v => '"' + String(v ?? "").replace(/"/g,'""') + '"';
+  const n = v => (Number(v)||0).toFixed(2).replace(".",",");
+  const rows = [["TRABALHOS"],["Marca","Produto","Tipo","Categoria","Rede social","Onde consegui","Entregáveis","Perfil aprovado","Recebi produto","Prazo","Postei/entreguei","Fora do prazo","Link do post","Cachê","Reembolso incluso","Valor produto","Previsão pagamento","Cachê recebido","Nota emitida","Nº nota","Status","Obs"]];
+  jobs().forEach(j => rows.push([j.brand, j.product, TYPES[typeOf(j)]||"", j.category, j.network, j.source, j.deliverables, fmtDateY(j.approvedAt), fmtDateY(j.productAt), fmtDateY(j.deadline), fmtDateY(j.delivered), deliveredLate(j)?"Sim":"", j.postLink, n(j.fee), n(j.refund), n(j.productValue), fmtDateY(j.payForecast), fmtDateY(j.paidAt), fmtDateY(j.nfAt), j.nfNum, status(j).label, j.notes]));
+  rows.push([], ["INVESTIMENTOS"], ["Data","Item","Categoria","Valor","Forma de pagamento","Parcelas","Obs"]);
+  expenses().forEach(e => rows.push([fmtDateY(e.date), e.desc, e.cat, n(e.value), e.payMethod, e.installments, e.notes]));
+  rows.push([], ["GASTOS FIXOS"], ["Nome","Tipo","Valor mensal","Dia do vencimento","Forma de pagamento","Ativo","Desde","Obs"]);
+  fixeds().forEach(f => rows.push([f.name, f.type, n(f.value), f.dueDay, f.payMethod, f.active===false?"Não":"Sim", f.since, f.notes]));
+  const data = "\ufeff" + rows.map(r => r.map(q).join(";")).join("\r\n");
+  downloads.save({filename:"wc-controle-"+todayISO()+".csv", data}).then(() => toast("Planilha exportada")).catch(() => {});
+}
+
+function homeHelp(){
+  openSheet("Colocar na tela inicial", '<div style="font-size:.95rem;color:var(--soft)">' +
+    '<p style="margin-bottom:12px"><b style="color:var(--ink)">iPhone:</b> abra este link no Safari, toque em Compartilhar (o quadrado com a seta) e depois em “Adicionar à Tela de Início”.</p>' +
+    '<p style="margin-bottom:12px"><b style="color:var(--ink)">Android:</b> abra no Chrome, toque nos três pontinhos e em “Adicionar à tela inicial”.</p>' +
+    '<p>Depois de adicionar, abra sempre pelo ícone. Ele abre direto, sem barra do navegador.</p></div>');
+}
+
+/* ---------- toast ---------- */
+let tt;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200); }
+
+/* ---------- eventos ---------- */
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("button");
+  if(!el) return;
+  if(el.dataset.tab){ tab = el.dataset.tab; if(tab !== "jobs") brandFilter = ""; window.scrollTo(0,0); render(); return; }
+  if(el.dataset.period){ period = el.dataset.period; render(); return; }
+  if(el.dataset.jf){ jobFilter = el.dataset.jf; render(); return; }
+  if(el.hasAttribute("data-clearbrand")){ brandFilter = ""; render(); return; }
+  if(el.dataset.brand){ brandFilter = el.dataset.brand; jobFilter = "all"; jobSearch = ""; tab = "jobs"; window.scrollTo(0,0); render(); return; }
+  if(el.dataset.edit){ const it = items.find(x => x.id === el.dataset.edit); if(it) ({job:openJob, expense:openExpense, fixed:openFixed})[it.kind](it); return; }
+  if(el.dataset.add){ ({job:openJob, expense:openExpense, fixed:openFixed})[el.dataset.add](); return; }
+  if(el.dataset.today){ const inp = document.querySelector('[name="'+el.dataset.today+'"]'); if(inp) inp.value = todayISO(); return; }
+  if(el.dataset.menu === "csv"){ csvExport(); return; }
+  if(el.dataset.menu === "backup"){ backupExport(); return; }
+  if(el.dataset.menu === "import"){ backupImport(); return; }
+  if(el.dataset.menu === "home"){ homeHelp(); return; }
+});
+$("#fab").addEventListener("click", () => {
+  if(tab === "expenses") openAdd(["expense","fixed"]); else if(tab === "jobs" || tab === "brands") openJob(); else openAdd();
+});
+$("#menuBtn").addEventListener("click", openMenu);
+$("#sheetClose").addEventListener("click", closeSheet);
+$("#scrim").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && $("#sheet").classList.contains("open")) closeSheet(); });
+
+init();
+})();
+</script>
+<script>if("serviceWorker" in navigator && location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+</body>
+</html>
