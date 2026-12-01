@@ -90,6 +90,54 @@ h2.sec{font-weight:800;font-size:1.45rem;letter-spacing:-.03em;text-transform:lo
 h2.sec .count{text-transform:none;font-family:var(--script);font-size:1.4rem;color:var(--berry);font-weight:600;letter-spacing:0}
 
 .list{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi .n{font-weight:800;font-size:1.3rem;line-height:1.1;letter-spacing:-.02em}
+.kpi .l{font-size:.75rem;color:var(--muted);margin-top:3px;line-height:1.25}
+.kpi.pos .n{color:var(--ok)} .kpi.neg .n{color:var(--late)} .kpi.alert .n{color:var(--late)} .kpi.hl .n{color:var(--berry)}
+.kpis.three .kpi:last-child{grid-column:1/-1}
+@media (min-width:600px){.kpis.three{grid-template-columns:repeat(3,1fr)}.kpis.three .kpi:last-child{grid-column:auto}}
+.charts{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 28px}
+@media (min-width:600px){.charts{grid-template-columns:1fr 1fr}.charts .wide{grid-column:1/-1}.kpis{grid-template-columns:repeat(4,1fr)}}
+.chart{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px}
+.chart h3{font-size:.92rem;font-weight:700;margin-bottom:10px;line-height:1.25}
+.chart .empty2{color:var(--muted);font-size:.82rem;padding:18px 0;text-align:center}
+.donut{display:flex;gap:14px;align-items:center}
+.donut svg{flex:0 0 110px;width:110px;height:110px}
+.legend{list-style:none;flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:.78rem}
+.legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:7px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+.legend span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend b{font-weight:700;white-space:nowrap}
+.lc svg{width:100%;height:auto;display:block}
+.lc .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;margin-top:6px;color:var(--soft)}
+.lc .lg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.vsw{display:flex;gap:4px;margin:12px 0 0;background:var(--surface);border:1.5px solid var(--rose);border-radius:999px;padding:3px;width:max-content}
+.vsw button{padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--soft)}
+.vsw button[aria-pressed="true"]{background:var(--berry);color:var(--berry-ink)}
+.board{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:2px 18px 18px;margin:0 -18px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.board::-webkit-scrollbar{display:none}
+.col{flex:0 0 84%;max-width:320px;scroll-snap-align:start;background:var(--pink);border-radius:20px;padding:12px 10px 10px;align-self:flex-start}
+.col.money{background:var(--butter)}
+.col h3{display:flex;justify-content:space-between;align-items:baseline;font-size:.95rem;font-weight:700;padding:0 6px 10px;gap:8px}
+.col h3 small{font-weight:600;color:var(--soft);font-size:.78rem;white-space:nowrap}
+.col .stack{display:flex;flex-direction:column;gap:8px}
+.kc{display:block;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.kc.late{border-color:var(--late);box-shadow:inset 4px 0 0 var(--late)}
+.kc.warn{box-shadow:inset 4px 0 0 var(--warn)}
+.kc.dim{opacity:.55}
+.kc .t{font-weight:700;line-height:1.25}
+.kc .p{color:var(--muted);font-size:.8rem;line-height:1.3;margin-top:1px}
+.kc .r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.kc .v{font-weight:700;color:var(--berry);font-size:.9rem;white-space:nowrap}
+.kc .m{font-size:.75rem;color:var(--muted);text-align:right}
+.kc .m b.late{color:var(--late)} .kc .m b.warn{color:var(--warn)}
+.col .none{font-size:.8rem;color:var(--soft);text-align:center;padding:14px 6px;border:1.5px dashed var(--rose);border-radius:14px}
+@media (min-width:900px){
+  .board{width:min(1300px,calc(100vw - 36px));margin-left:50%;transform:translateX(-50%);padding:2px 0 18px;overflow-x:visible;scroll-snap-type:none}
+  .col{flex:1 1 0;max-width:none;min-width:0}
+  .colnav{display:none}
+}
 .row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;text-align:left;width:100%;
   background:var(--surface);border-radius:16px;padding:14px 16px;border:1.5px solid var(--line)}
 .row.late{border-color:var(--late);box-shadow:inset 4px 0 0 var(--late)}
@@ -120,7 +168,7 @@ h2.sec .count{text-transform:none;font-family:var(--script);font-size:1.4rem;col
 
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr) 72px;align-items:center;height:64px;padding:0 8px}
+nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 68px;align-items:center;height:64px;padding:0 8px}
 nav.tabs .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;font-weight:600;color:var(--muted);padding:6px 0;text-transform:lowercase}
 nav.tabs .tab svg{width:22px;height:22px}
 nav.tabs .tab[aria-current="page"]{color:var(--berry)}
@@ -208,6 +256,8 @@ form > .f{background:var(--surface);border-radius:18px;padding:14px}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12l9-9h7a2 2 0 0 1 2 2v7l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg>Marcas</button>
     <button class="tab" data-tab="expenses">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Gastos</button>
+    <button class="tab" data-tab="panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
     <button class="fab" id="fab" aria-label="Adicionar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
@@ -262,6 +312,8 @@ let col = null;
 let tab = "home";
 let period = "month";
 let jobFilter = "open";
+let jobView = (function(){ try{ return localStorage.getItem("wc-gestao-view") || "board"; }catch(e){ return "board"; } })();
+let boardScroll = 0;
 let jobSearch = "";
 let brandFilter = "";
 let downloads = null;
@@ -397,7 +449,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
   const v = $("#view");
   if(mode === "loading"){ v.innerHTML = '<div class="empty">Carregando…</div>'; return; }
-  ({home:renderHome, jobs:renderJobs, brands:renderBrands, expenses:renderExpenses})[tab](v);
+  ({home:renderHome, jobs:renderJobs, brands:renderBrands, expenses:renderExpenses, panel:renderPanel})[tab](v);
   const brands = [...new Set(jobs().map(j => (j.brand||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
   $("#brandList").innerHTML = brands.map(b => '<option value="'+esc(b)+'">').join("");
 }
@@ -484,11 +536,86 @@ const JOB_FILTERS = [
   ["done","Concluídos", s => s.k === "done"],
   ["all","Todos", () => true]
 ];
+const COLS = [
+  ["waitprod","Aguardando produto"],
+  ["brief","Briefing / aprovação"],
+  ["prod","Em produção"],
+  ["money","A receber / nota"],
+  ["done","Concluídos"]
+];
+function colOf(j){
+  if(j.stage === "cancelado") return "done";
+  if(!isDone(j)){
+    if(j.stage === "briefing" || j.stage === "aprovacao") return "brief";
+    if(!j.productAt && !j.noProduct) return "waitprod";
+    return "prod";
+  }
+  if(hasFee(j) && (!j.paidAt || !j.nfAt)) return "money";
+  return "done";
+}
+function jobCard(j){
+  const s = status(j), t = todayISO();
+  let m = "";
+  if(j.stage === "cancelado") m = "cancelado";
+  else if(!isDone(j) && j.deadline){
+    const d = daysBetween(t, j.deadline);
+    m = d < 0 ? '<b class="late">'+Math.abs(d)+(Math.abs(d)===1?" dia":" dias")+' de atraso</b>' : d === 0 ? '<b class="warn">entrega hoje</b>' : d <= 3 ? '<b class="warn">entrega '+fmtDate(j.deadline)+'</b>' : "entrega "+fmtDate(j.deadline);
+  } else if(s.k === "topay") m = s.cls === "late" ? '<b class="late">pagamento atrasado</b>' : (j.payForecast ? "pagam. "+fmtDate(j.payForecast) : "aguardando pagamento");
+  else if(s.k === "nonf") m = '<b class="warn">emitir nota</b>';
+  else if(needsLink(j)) m = '<b class="warn">falta link do post</b>';
+  else if(j.deliverables) m = esc(j.deliverables);
+  const tp = typeOf(j);
+  const val = hasFee(j) ? brl0(j.fee) : tp === "permuta" ? "Permuta" : tp === "recebido" ? "Recebido" : "—";
+  const cls = j.stage === "cancelado" ? "dim" : (s.cls === "late" ? "late" : s.cls === "warn" ? "warn" : "");
+  return '<button class="kc '+cls+'" data-edit="'+esc(j.id)+'"><div class="t">'+esc(j.brand||"Sem marca")+'</div>' +
+    (j.product ? '<div class="p">'+esc(j.product)+'</div>' : '') +
+    '<div class="r"><span class="v">'+val+'</span><span class="m">'+m+'</span></div></button>';
+}
+function renderBoard(list){
+  const groups = {}; COLS.forEach(([k]) => groups[k] = []);
+  list.forEach(j => groups[colOf(j)].push(j));
+  Object.values(groups).forEach(g => g.sort((a,b) => status(a).sev - status(b).sev || (a.deadline||"9").localeCompare(b.deadline||"9")));
+  let h = '<div class="seg colnav" role="group" aria-label="Etapas">' + COLS.map(([k,l],i) =>
+    '<button class="chip" data-col="'+i+'" aria-pressed="false">'+l.split(" /")[0]+'<span class="ct">'+groups[k].length+'</span></button>').join("") + '</div>';
+  h += '<div class="board" id="board">' + COLS.map(([k,l]) => {
+    const g = groups[k];
+    const sum = k === "money" ? g.reduce((s,j) => s + (j.paidAt ? 0 : num(j.fee)), 0) : 0;
+    return '<section class="col'+(k==="money"?" money":"")+'" aria-label="'+l+'"><h3>'+l+'<small>'+(sum ? brl0(sum) : g.length)+'</small></h3><div class="stack">' +
+      (g.length ? g.map(jobCard).join("") : '<div class="none">Nada aqui</div>') + '</div></section>';
+  }).join("") + '</div>';
+  return h;
+}
+function wireBoard(){
+  const b = $("#board"); if(!b) return;
+  const chips = [...document.querySelectorAll("[data-col]")];
+  const cols = [...b.querySelectorAll(".col")];
+  const mark = () => {
+    boardScroll = b.scrollLeft;
+    let idx = 0, best = 1e9;
+    cols.forEach((c,i) => { const d = Math.abs(c.offsetLeft - b.offsetLeft - 18 - b.scrollLeft); if(d < best){ best = d; idx = i; } });
+    chips.forEach((c,i) => c.setAttribute("aria-pressed", String(i === idx)));
+  };
+  b.scrollLeft = boardScroll;
+  b.addEventListener("scroll", () => { clearTimeout(b._t); b._t = setTimeout(mark, 60); }, {passive:true});
+  chips.forEach((c,i) => c.addEventListener("click", e => { e.stopPropagation(); b.scrollTo({left: cols[i].offsetLeft - b.offsetLeft - 18, behavior:"smooth"}); }));
+  mark();
+}
+
 function renderJobs(v){
   const J = jobs();
   setHead("Trabalhos", J.length + (J.length===1?" cadastrado":" cadastrados"));
   let h = '<label class="vh" for="q">Buscar</label><input class="search" id="q" type="search" placeholder="Buscar marca ou produto" value="'+esc(jobSearch)+'">';
+  h += '<div class="vsw" role="group" aria-label="Visualização"><button data-jv="board" aria-pressed="'+(jobView==="board")+'">Quadro</button><button data-jv="list" aria-pressed="'+(jobView==="list")+'">Lista</button></div>';
   if(brandFilter) h += '<div class="seg"><button class="chip" aria-pressed="true" data-clearbrand>'+esc(brandFilter)+' ✕</button></div>';
+  if(jobView === "board"){
+    const q0 = key(jobSearch);
+    const bl = J.filter(j => !q0 || key(j.brand).includes(q0) || key(j.product).includes(q0)).filter(j => !brandFilter || key(j.brand) === key(brandFilter));
+    h += J.length ? renderBoard(bl) : '<div class="empty"><strong>Nenhum trabalho ainda</strong>Toque no + para cadastrar o primeiro.</div>';
+    v.innerHTML = h; wireBoard();
+    const qb = $("#q");
+    qb.addEventListener("input", () => { jobSearch = qb.value; const pos = qb.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(pos,pos); });
+    return;
+  }
   h += '<div class="seg" role="group" aria-label="Filtro">' + JOB_FILTERS.map(([k,l,fn]) => {
     const c = J.filter(j => fn(status(j), j)).length;
     return '<button class="chip" data-jf="'+k+'" aria-pressed="'+(jobFilter===k)+'">'+l+'<span class="ct">'+c+'</span></button>';
@@ -509,6 +636,91 @@ function renderJobs(v){
   v.innerHTML = h;
   const qi = $("#q");
   qi.addEventListener("input", () => { jobSearch = qi.value; const pos = qi.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(pos,pos); });
+}
+
+const PAL = ["#ab5679","#e7aace","#9b7fc4","#e3c25f","#6fb59a","#e58a6f","#6f9fd6","#c9a48b","#8d8d8d","#d46f9e","#4f9d8c"];
+function donutSVG(data){
+  const tot = data.reduce((s,d) => s + d.v, 0);
+  let a = -Math.PI/2, out = "";
+  const R = 50, r = 31, cx = 55, cy = 55;
+  if(data.length === 1) out = '<circle cx="55" cy="55" r="40.5" fill="none" stroke="'+data[0].c+'" stroke-width="19"/>';
+  else data.forEach(d => {
+    const b = a + d.v / tot * Math.PI * 2, L = (b - a) > Math.PI ? 1 : 0;
+    const p = (rad, ang) => (cx + rad*Math.cos(ang)).toFixed(2)+" "+(cy + rad*Math.sin(ang)).toFixed(2);
+    out += '<path d="M'+p(R,a)+' A'+R+' '+R+' 0 '+L+' 1 '+p(R,b)+' L'+p(r,b)+' A'+r+' '+r+' 0 '+L+' 0 '+p(r,a)+'Z" fill="'+d.c+'"/>';
+    a = b;
+  });
+  return '<svg viewBox="0 0 110 110" role="img" aria-hidden="true">'+out+'</svg>';
+}
+function donutCard(title, rows, money, wide){
+  const data = rows.filter(r => r[1] > 0).sort((x,y) => y[1]-x[1]).map((r,i) => ({l:r[0], v:r[1], c:PAL[i % PAL.length]}));
+  const tot = data.reduce((s,d) => s + d.v, 0);
+  let h = '<div class="chart'+(wide?" wide":"")+'"><h3>'+title+'</h3>';
+  if(!data.length) return h + '<div class="empty2">Sem dados ainda</div></div>';
+  h += '<div class="donut">'+donutSVG(data)+'<ul class="legend">' + data.map(d =>
+    '<li><i style="background:'+d.c+'"></i><span>'+esc(d.l)+'</span><b>'+(money ? brl0(d.v) : d.v)+' · '+Math.round(d.v/tot*100)+'%</b></li>').join("") + '</ul></div></div>';
+  return h;
+}
+function countBy(list, fn){ const m = new Map(); list.forEach(x => { const k = fn(x); if(k) m.set(k, (m.get(k)||0) + 1); }); return [...m.entries()]; }
+function sumBy(list, fn, vf){ const m = new Map(); list.forEach(x => { const k = fn(x); if(k) m.set(k, (m.get(k)||0) + vf(x)); }); return [...m.entries()]; }
+function lineCard(){
+  const n = new Date(), months = [];
+  for(let i = -4; i <= 1; i++){ const d = new Date(n.getFullYear(), n.getMonth()+i, 1); months.push(d.getFullYear()+"-"+pad(d.getMonth()+1)); }
+  const J = jobs().filter(j => j.stage !== "cancelado"), E = expenses();
+  const ser = [
+    {l:"Recebido", c:"#6fb59a", v:months.map(m => J.filter(j => hasFee(j) && (j.paidAt||"").slice(0,7) === m).reduce((s,j)=>s+num(j.fee),0))},
+    {l:"A receber", c:"#e3c25f", v:months.map(m => J.filter(j => hasFee(j) && !j.paidAt && (j.payForecast||"").slice(0,7) === m).reduce((s,j)=>s+num(j.fee),0))},
+    {l:"Investido", c:"#ab5679", v:months.map(m => E.filter(e => (e.date||"").slice(0,7) === m).reduce((s,e)=>s+num(e.value),0))}
+  ];
+  const max = Math.max(1, ...ser.flatMap(s => s.v));
+  const W = 320, H = 150, L = 40, B = 22, T = 8, Rr = 8;
+  const x = i => L + i*(W-L-Rr)/(months.length-1), y = v => T + (H-T-B)*(1 - v/max);
+  let g = "";
+  [0, .5, 1].forEach(f => { const yy = y(max*f); g += '<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-5)+'" y="'+(yy+3).toFixed(1)+'" text-anchor="end" font-size="8" fill="var(--muted)">'+(max*f >= 1000 ? (max*f/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+"k" : Math.round(max*f))+'</text>'; });
+  const MN = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  months.forEach((m,i) => g += '<text x="'+x(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="8.5" fill="var(--muted)">'+MN[Number(m.slice(5))-1]+'</text>');
+  ser.forEach(s => {
+    g += '<polyline fill="none" stroke="'+s.c+'" stroke-width="2.2" stroke-linejoin="round" points="'+s.v.map((v,i) => x(i).toFixed(1)+","+y(v).toFixed(1)).join(" ")+'"/>';
+    s.v.forEach((v,i) => { if(v) g += '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="2.8" fill="'+s.c+'"><title>'+s.l+' '+MN[Number(months[i].slice(5))-1]+': '+brl0(v)+'</title></circle>'; });
+  });
+  return '<div class="chart wide lc"><h3>Por mês: recebido, a receber e investido</h3><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico mensal de recebido, a receber e investido">'+g+'</svg>' +
+    '<div class="lg">'+ser.map(s => '<span><i style="background:'+s.c+'"></i>'+s.l+'</span>').join("")+'</div></div>';
+}
+function renderPanel(v){
+  setHead("Painel", "parcerias em números");
+  const J = jobs(), Ja = J.filter(j => j.stage !== "cancelado"), E = expenses(), F = fixeds().filter(f => f.active !== false), t = todayISO();
+  const paid = Ja.filter(hasFee);
+  const totalFee = paid.reduce((s,j)=>s+num(j.fee),0);
+  const received = paid.filter(j => j.paidAt).reduce((s,j)=>s+num(j.fee),0);
+  const prodVal = J.reduce((s,j)=>s+num(j.productValue),0);
+  const pending = Ja.filter(j => !isDone(j)).length;
+  const lateDel = Ja.filter(j => status(j).k === "late").length;
+  const latePay = paid.filter(j => !j.paidAt && j.payForecast && j.payForecast < t && isDone(j)).length;
+  const invested = E.reduce((s,e)=>s+num(e.value),0);
+  const fixedMonth = F.reduce((s,f)=>s+num(f.value),0);
+  const k = (n,l,c) => '<div class="kpi '+(c||"")+'"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>';
+  let h = '<div class="kpis">' +
+    k(brl0(totalFee), "Total de cachês", "hl") + k(brl0(received), "Já recebido") +
+    k(brl0(totalFee - received), "A receber") + k(brl0(prodVal), "Valor em produtos") +
+    k(pending, "Entregas pendentes") + k(lateDel, "Entregas atrasadas", lateDel ? "alert" : "") +
+    k(latePay, "Pagamentos atrasados", latePay ? "alert" : "") + k(brl0(fixedMonth), "Gastos fixos por mês") +
+  '</div><div class="kpis three">' +
+    k(brl0(invested), "Total investido") +
+    k(brl0(received - invested), "Saldo atual<br>(recebido − investido)", received - invested < 0 ? "neg" : "pos") +
+    k(brl0(totalFee - invested), "Saldo previsto<br>(cachês − investido)", totalFee - invested < 0 ? "neg" : "pos") +
+  '</div>';
+  const delSt = j => j.stage === "cancelado" ? "Cancelado" : isDone(j) ? "Postado" : (j.stage === "briefing" ? "Aguardando briefing" : j.stage === "aprovacao" ? "Aguardando aprovação" : (!j.productAt && !j.noProduct) ? "Aguardando produto" : "Em produção");
+  const paySt = j => j.paidAt ? "Pago" : j.nfAt ? "NF emitida" : (j.payForecast && j.payForecast < t && isDone(j)) ? "Atrasado" : "Pendente";
+  h += '<div class="charts">' + lineCard() +
+    donutCard("Entregas por status", countBy(J, delSt)) +
+    donutCard("Cachês por status de pagamento", sumBy(paid, paySt, j => num(j.fee)), true) +
+    donutCard("Parcerias por tipo", countBy(J, j => TYPES[typeOf(j)] || "Outro")) +
+    donutCard("Investimentos por categoria", sumBy(E, e => e.cat || "Sem categoria", e => num(e.value)), true) +
+    donutCard("Gastos fixos mensais por tipo", sumBy(F, f => f.type || "Outros", f => num(f.value)), true) +
+    donutCard("Parcerias por plataforma", countBy(J, j => j.source || "Não informado")) +
+    donutCard("Publis por categoria", countBy(J, j => j.category || "Não informada")) +
+  '</div>';
+  v.innerHTML = h;
 }
 
 function renderBrands(v){
@@ -780,6 +992,7 @@ document.addEventListener("click", ev => {
   if(!el) return;
   if(el.dataset.tab){ tab = el.dataset.tab; if(tab !== "jobs") brandFilter = ""; window.scrollTo(0,0); render(); return; }
   if(el.dataset.period){ period = el.dataset.period; render(); return; }
+  if(el.dataset.jv){ jobView = el.dataset.jv; try{ localStorage.setItem("wc-gestao-view", jobView); }catch(e){} render(); return; }
   if(el.dataset.jf){ jobFilter = el.dataset.jf; render(); return; }
   if(el.hasAttribute("data-clearbrand")){ brandFilter = ""; render(); return; }
   if(el.dataset.brand){ brandFilter = el.dataset.brand; jobFilter = "all"; jobSearch = ""; tab = "jobs"; window.scrollTo(0,0); render(); return; }
