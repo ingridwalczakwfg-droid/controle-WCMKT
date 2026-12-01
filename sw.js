@@ -1,5 +1,5 @@
 /* Service worker: faz o app abrir mesmo sem internet */
-const CACHE = "wc-gestao-v1";
+const CACHE = "wc-gestao-v3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
