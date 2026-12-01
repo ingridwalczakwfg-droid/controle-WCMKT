@@ -90,6 +90,23 @@ h2.sec{font-weight:800;font-size:1.45rem;letter-spacing:-.03em;text-transform:lo
 h2.sec .count{text-transform:none;font-family:var(--script);font-size:1.4rem;color:var(--berry);font-weight:600;letter-spacing:0}
 
 .list{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.cp{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.cp.off{opacity:.6}
+.cp .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cp .br{font-weight:800;font-size:1.1rem;letter-spacing:-.02em;line-height:1.2}
+.cp .br small{display:block;font-weight:500;font-size:.78rem;color:var(--muted);letter-spacing:0;margin-top:2px}
+.cp .pct{flex:none;background:var(--berry);color:var(--berry-ink);font-weight:800;border-radius:12px;padding:6px 10px;font-size:1rem;line-height:1;text-align:center}
+.cp .pct small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.06em;margin-top:2px}
+.cp .code{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;border:1.5px dashed var(--rose);background:var(--pink);border-radius:12px;padding:8px 8px 8px 14px}
+.cp .code b{font-family:ui-monospace,Menlo,monospace;font-size:1.15rem;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp .code button,.cp .acts button,.cp .acts a{flex:none;font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--surface);border:1.5px solid var(--rose);color:var(--berry);text-decoration:none;display:inline-block}
+.cp .lnk{margin-top:10px;font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cp .meta{margin-top:10px;font-size:.78rem;color:var(--soft);display:flex;gap:6px 12px;flex-wrap:wrap}
+.cp .meta{align-items:center}
+.cp .meta .ed{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--berry);text-decoration:underline;padding:4px 2px}
+.cp .meta .late{color:var(--late);font-weight:700}
+.cp .meta .warn{color:var(--warn);font-weight:700}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .kpi{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
 .kpi .n{font-weight:800;font-size:1.3rem;line-height:1.1;letter-spacing:-.02em}
@@ -168,9 +185,9 @@ h2.sec .count{text-transform:none;font-family:var(--script);font-size:1.4rem;col
 
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 68px;align-items:center;height:64px;padding:0 8px}
-nav.tabs .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;font-weight:600;color:var(--muted);padding:6px 0;text-transform:lowercase}
-nav.tabs .tab svg{width:22px;height:22px}
+nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 62px;align-items:center;height:64px;padding:0 8px}
+nav.tabs .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.6rem;letter-spacing:-.01em;min-width:0;font-weight:600;color:var(--muted);padding:6px 0;text-transform:lowercase}
+nav.tabs .tab svg{width:21px;height:21px}
 nav.tabs .tab[aria-current="page"]{color:var(--berry)}
 .fab{width:52px;height:52px;border-radius:50%;background:var(--berry);color:var(--berry-ink);display:grid;place-items:center;justify-self:center;
   box-shadow:0 6px 16px rgba(171,86,121,.35)}
@@ -258,6 +275,8 @@ form > .f{background:var(--surface);border-radius:18px;padding:14px}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Gastos</button>
     <button class="tab" data-tab="panel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
+    <button class="tab" data-tab="coupons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Cupons</button>
     <button class="fab" id="fab" aria-label="Adicionar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
@@ -362,7 +381,7 @@ function backupImport(){
         const parsed = JSON.parse(r.result);
         const list = Array.isArray(parsed) ? parsed : parsed.items;
         if(!Array.isArray(list)) throw new Error("formato");
-        const ok = list.filter(x => x && typeof x === "object" && typeof x.id === "string" && ["job","expense","fixed"].indexOf(x.kind) >= 0);
+        const ok = list.filter(x => x && typeof x === "object" && typeof x.id === "string" && ["job","expense","fixed","coupon"].indexOf(x.kind) >= 0);
         const map = new Map(items.map(x => [x.id, x]));
         ok.forEach(x => map.set(x.id, x));
         items = [...map.values()]; saveLocal(); closeSheet(); render();
@@ -396,6 +415,7 @@ async function removeItem(id){
 const jobs = () => items.filter(x => x.kind === "job");
 const expenses = () => items.filter(x => x.kind === "expense");
 const fixeds = () => items.filter(x => x.kind === "fixed");
+const coupons = () => items.filter(x => x.kind === "coupon");
 const typeOf = j => LEGACY_TYPE[j.type] || j.type || "paga";
 const hasFee = j => (typeOf(j) === "paga" || typeOf(j) === "afiliado") && num(j.fee) > 0;
 const isDone = j => !!j.delivered || j.stage === "postado";
@@ -449,7 +469,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
   const v = $("#view");
   if(mode === "loading"){ v.innerHTML = '<div class="empty">Carregando…</div>'; return; }
-  ({home:renderHome, jobs:renderJobs, brands:renderBrands, expenses:renderExpenses, panel:renderPanel})[tab](v);
+  ({home:renderHome, jobs:renderJobs, brands:renderBrands, expenses:renderExpenses, panel:renderPanel, coupons:renderCoupons})[tab](v);
   const brands = [...new Set(jobs().map(j => (j.brand||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
   $("#brandList").innerHTML = brands.map(b => '<option value="'+esc(b)+'">').join("");
 }
@@ -723,6 +743,86 @@ function renderPanel(v){
   v.innerHTML = h;
 }
 
+let couponSearch = "";
+const fixUrl = u => { u = String(u||"").trim(); if(!u) return ""; return /^https?:\/\//i.test(u) ? u : "https://" + u; };
+const shortUrl = u => String(u||"").replace(/^https?:\/\/(www\.)?/i,"").replace(/\/$/,"");
+function copyText(txt, msg){
+  const done = () => toast(msg || "Copiado");
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done, () => fallback()); }
+  else fallback();
+  function fallback(){ const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(t); t.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("Não consegui copiar"); } t.remove(); }
+}
+function couponText(c){
+  const off = c.discount ? (num(c.discount) ? num(c.discount)+"% OFF" : c.discount) : "desconto";
+  let t = "Use meu cupom " + (c.code||"") + " e ganhe " + off + " na " + (c.brand||"loja");
+  if(c.extra) t += " (" + c.extra + ")";
+  if(c.link) t += "\n" + fixUrl(c.link);
+  return t;
+}
+function renderCoupons(v){
+  const C = coupons(), t = todayISO();
+  const brands = new Set(C.map(c => key(c.brand)));
+  setHead("Cupons", brands.size + (brands.size===1 ? " marca afiliada" : " marcas afiliadas"));
+  let h = '<label class="vh" for="cq">Buscar</label><input class="search" id="cq" type="search" placeholder="Buscar marca ou cupom" value="'+esc(couponSearch)+'">';
+  const q = key(couponSearch);
+  const list = C.filter(c => !q || key(c.brand).includes(q) || key(c.code).includes(q))
+    .sort((a,b) => { const o = c => (c.active===false || (c.validUntil && c.validUntil < t)) ? 1 : 0; return o(a) - o(b) || String(a.brand||"").localeCompare(String(b.brand||""),"pt-BR"); });
+  if(!C.length) h += '<div class="empty"><strong>Nenhum cupom ainda</strong>Toque no + para cadastrar a primeira marca em que você é afiliada.</div>';
+  else if(!list.length) h += '<div class="empty">Nada encontrado.</div>';
+  else h += '<div style="margin:14px 0 28px">' + list.map(c => {
+    const pct = num(c.discount);
+    const exp = c.validUntil && c.validUntil < t, soon = c.validUntil && !exp && daysBetween(t, c.validUntil) <= 7;
+    const meta = [];
+    if(c.commission) meta.push("comissão " + esc(c.commission) + (num(c.commission) && !/%/.test(c.commission) ? "%" : ""));
+    if(c.validUntil) meta.push('<span class="'+(exp?"late":soon?"warn":"")+'">'+(exp ? "venceu em " : "válido até ")+fmtDateY(c.validUntil)+'</span>');
+    if(c.active === false) meta.push("inativo");
+    if(c.platform) meta.push(esc(c.platform));
+    return '<div class="cp'+(c.active===false||exp?" off":"")+'">' +
+      '<div class="hd"><div class="br">'+esc(c.brand||"Sem marca")+(c.extra?'<small>'+esc(c.extra)+'</small>':'')+'</div>' +
+      (c.discount ? '<div class="pct">'+(pct ? pct+"%" : esc(c.discount))+(pct?'<small>OFF</small>':'')+'</div>' : '') + '</div>' +
+      (c.code ? '<div class="code"><b>'+esc(c.code)+'</b><button data-copycode="'+esc(c.id)+'">Copiar cupom</button></div>' : '') +
+      (c.link ? '<div class="lnk">'+esc(shortUrl(c.link))+'</div>' : '') +
+      '<div class="acts">' +
+        (c.link ? '<a href="'+esc(fixUrl(c.link))+'" target="_blank" rel="noopener">Abrir link</a><button data-copylink="'+esc(c.id)+'">Copiar link</button>' : '') +
+        '<button data-sharecp="'+esc(c.id)+'">Compartilhar</button>' +
+      '</div>' +
+      '<div class="meta">'+meta.map(m => '<span>'+m+'</span>').join("")+(c.notes?'<span>'+esc(c.notes)+'</span>':'')+'<button class="ed" data-edit="'+esc(c.id)+'">editar</button></div>' +
+    '</div>';
+  }).join("") + '</div>';
+  v.innerHTML = h;
+  const qi = $("#cq");
+  qi.addEventListener("input", () => { couponSearch = qi.value; const pos = qi.selectionStart; render(); const n = $("#cq"); n.focus(); n.setSelectionRange(pos,pos); });
+}
+function openCoupon(c){
+  const isNew = !c;
+  c = c || {kind:"coupon", id:newId("c"), active:true};
+  const body = '<form id="cf" autocomplete="off">' +
+    '<label class="f"><span>Marca</span><input name="brand" required value="'+esc(c.brand)+'" placeholder="Ex.: Sallve" list="brandList"></label>' +
+    '<div class="grid2">' +
+      '<label class="f"><span>Cupom</span><input name="code" value="'+esc(c.code)+'" placeholder="Ex.: KIN15" autocapitalize="characters"></label>' +
+      '<label class="f"><span>Desconto (% OFF)</span><input name="discount" inputmode="decimal" value="'+esc(c.discount)+'" placeholder="Ex.: 15"></label>' +
+    '</div>' +
+    '<label class="f"><span>Link de afiliada</span><input name="link" type="url" inputmode="url" value="'+esc(c.link)+'" placeholder="https://..."></label>' +
+    '<label class="f"><span>Condição extra (opcional)</span><input name="extra" value="'+esc(c.extra)+'" placeholder="Ex.: frete grátis acima de R$ 99"></label>' +
+    '<div class="grid2">' +
+      '<label class="f"><span>Minha comissão (%)</span><input name="commission" inputmode="decimal" value="'+esc(c.commission)+'" placeholder="Ex.: 10"></label>' +
+      '<label class="f"><span>Válido até</span><input type="date" name="validUntil" value="'+esc(c.validUntil||"")+'"></label>' +
+    '</div>' +
+    '<label class="f"><span>Plataforma (opcional)</span><input name="platform" value="'+esc(c.platform)+'" placeholder="Ex.: Awin, Rakuten, direto com a marca"></label>' +
+    '<label class="f" style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="active" style="width:22px;min-height:22px"'+(c.active!==false?" checked":"")+'><span style="margin:0">Ativo</span></label>' +
+    '<label class="f"><span>Observações</span><textarea name="notes">'+esc(c.notes)+'</textarea></label>' +
+  '</form>';
+  const foot = (isNew ? "" : '<button class="btn danger" id="del">Apagar</button>') + '<button class="btn primary" id="save">'+(isNew?"Salvar cupom":"Salvar alterações")+'</button>';
+  openSheet(isNew ? "novo cupom" : (c.brand||"cupom"), body, foot);
+  $("#save").onclick = () => {
+    const f = $("#cf");
+    if(!f.brand.value.trim()){ f.brand.focus(); toast("Coloque o nome da marca"); return; }
+    const out = Object.assign({}, c, {brand:f.brand.value.trim(), code:f.code.value.trim(), discount:f.discount.value.trim().replace(/%$/,""), link:f.link.value.trim(), extra:f.extra.value.trim(), commission:f.commission.value.trim(), validUntil:f.validUntil.value, platform:f.platform.value.trim(), active:f.active.checked, notes:f.notes.value.trim(), updatedAt:new Date().toISOString()});
+    persist(out); closeSheet(); toast(isNew ? "Cupom salvo" : "Alterações salvas");
+  };
+  if(!isNew) $("#del").onclick = () => { if(confirm("Apagar este cupom?")){ removeItem(c.id); closeSheet(); toast("Cupom apagado"); } };
+}
+
 function renderBrands(v){
   const map = new Map();
   jobs().forEach(j => {
@@ -948,8 +1048,8 @@ function openFixed(x){
 }
 
 function openAdd(kinds){
-  const all = {job:['Trabalho','Marca, produto, prazo, cachê e nota'], expense:['Investimento','Equipamento, cursos, cenário e outras compras'], fixed:['Gasto fixo','Assinaturas, DAS do MEI, contador']};
-  openSheet("adicionar", '<div class="choice">' + (kinds||["job","expense","fixed"]).map(k =>
+  const all = {job:['Trabalho','Marca, produto, prazo, cachê e nota'], expense:['Investimento','Equipamento, cursos, cenário e outras compras'], fixed:['Gasto fixo','Assinaturas, DAS do MEI, contador'], coupon:['Cupom de afiliada','Marca, cupom, % de desconto e link']};
+  openSheet("adicionar", '<div class="choice">' + (kinds||["job","expense","fixed","coupon"]).map(k =>
     '<button data-add="'+k+'"><b>'+all[k][0]+'</b><span>'+all[k][1]+'</span></button>').join("") + '</div>');
 }
 
@@ -990,14 +1090,18 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add
 document.addEventListener("click", ev => {
   const el = ev.target.closest("button");
   if(!el) return;
+  if(el.dataset.copycode){ const c = items.find(x => x.id === el.dataset.copycode); if(c) copyText(c.code, "Cupom "+c.code+" copiado"); return; }
+  if(el.dataset.copylink){ const c = items.find(x => x.id === el.dataset.copylink); if(c) copyText(fixUrl(c.link), "Link copiado"); return; }
+  if(el.dataset.sharecp){ const c = items.find(x => x.id === el.dataset.sharecp); if(!c) return; const txt = couponText(c);
+    if(navigator.share){ navigator.share({title:c.brand, text:txt}).catch(() => {}); } else copyText(txt, "Texto do cupom copiado"); return; }
   if(el.dataset.tab){ tab = el.dataset.tab; if(tab !== "jobs") brandFilter = ""; window.scrollTo(0,0); render(); return; }
   if(el.dataset.period){ period = el.dataset.period; render(); return; }
   if(el.dataset.jv){ jobView = el.dataset.jv; try{ localStorage.setItem("wc-gestao-view", jobView); }catch(e){} render(); return; }
   if(el.dataset.jf){ jobFilter = el.dataset.jf; render(); return; }
   if(el.hasAttribute("data-clearbrand")){ brandFilter = ""; render(); return; }
   if(el.dataset.brand){ brandFilter = el.dataset.brand; jobFilter = "all"; jobSearch = ""; tab = "jobs"; window.scrollTo(0,0); render(); return; }
-  if(el.dataset.edit){ const it = items.find(x => x.id === el.dataset.edit); if(it) ({job:openJob, expense:openExpense, fixed:openFixed})[it.kind](it); return; }
-  if(el.dataset.add){ ({job:openJob, expense:openExpense, fixed:openFixed})[el.dataset.add](); return; }
+  if(el.dataset.edit){ const it = items.find(x => x.id === el.dataset.edit); if(it) ({job:openJob, expense:openExpense, fixed:openFixed, coupon:openCoupon})[it.kind](it); return; }
+  if(el.dataset.add){ ({job:openJob, expense:openExpense, fixed:openFixed, coupon:openCoupon})[el.dataset.add](); return; }
   if(el.dataset.today){ const inp = document.querySelector('[name="'+el.dataset.today+'"]'); if(inp) inp.value = todayISO(); return; }
   if(el.dataset.menu === "csv"){ csvExport(); return; }
   if(el.dataset.menu === "backup"){ backupExport(); return; }
@@ -1005,7 +1109,7 @@ document.addEventListener("click", ev => {
   if(el.dataset.menu === "home"){ homeHelp(); return; }
 });
 $("#fab").addEventListener("click", () => {
-  if(tab === "expenses") openAdd(["expense","fixed"]); else if(tab === "jobs" || tab === "brands") openJob(); else openAdd();
+  if(tab === "coupons") openCoupon(); else if(tab === "expenses") openAdd(["expense","fixed"]); else if(tab === "jobs" || tab === "brands") openJob(); else openAdd();
 });
 $("#menuBtn").addEventListener("click", openMenu);
 $("#sheetClose").addEventListener("click", closeSheet);
